@@ -1,5 +1,7 @@
 # houjin-fact-mcp（法人ファクト照合（日本））
 
+Glama掲載: [https://glama.ai/mcp/connectors/io.github.yukishibue-bot/houjin-fact-mcp](https://glama.ai/mcp/connectors/io.github.yukishibue-bot/houjin-fact-mcp)（ブラウザ上のInspectorでそのまま試せます）
+
 取引先が実在するか、公的な実績があるかを1社ずつ調べるのは手間がかかります。houjin-fact-mcp は、日本の法人を名称や法人番号で照会し、gBizINFOの公的な実績と合わせて返します（インボイス登録の照会は準備中）。キーなしで1日10回まで、GitHubログインで無料キーを取ると月100回まで使えます。
 
 提供: Studio Nova
