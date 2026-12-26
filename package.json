@@ -1,0 +1,1 @@
+{"description":"日本の法人の実在・インボイス登録・公的実績を公式データ（国税庁 法人番号／インボイス公表、METI gBizINFO）で照合するMCPサーバー","name":"houjin-fact-mcp","private":true,"scripts":{"test":"node test/local.test.mjs"},"type":"module","version":"0.1.0"}

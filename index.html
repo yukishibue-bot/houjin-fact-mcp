@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法人ファクト照合MCP｜法人番号・インボイス登録・公的実績を、AIから公式データで照合</title>
+<meta name="description" content="会社名や法人番号を渡すと、国税庁の法人番号公表データ、インボイス登録公表データ、METIのgBizINFOをまとめて返すMCPサーバー。取引先の実在確認、請求書の登録番号チェック、与信の下調べをAIの中で完結させます。">
+<style>
+  :root { --ink:#1a1d21; --sub:#5a6068; --line:#e3e6ea; --accent:#0b5cab; --bg:#ffffff; --panel:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 8px; }
+  .badge { display:inline-block; font-size:12px; letter-spacing:.08em; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 12px; margin-bottom:18px; }
+  h1 { font-size: 32px; line-height:1.4; margin: 0 0 14px; }
+  .lead { font-size: 16px; color: var(--sub); margin: 0 0 8px; }
+  .status { font-size: 13px; color: var(--sub); }
+  section { padding: 34px 0 6px; }
+  h2 { font-size: 20px; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--panel); }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card p { margin: 0; font-size: 14px; color: var(--sub); }
+  .card .src { font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--panel); white-space: nowrap; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; background: var(--panel); padding: 1px 6px; border-radius: 4px; }
+  pre { background: #11151a; color: #e8edf2; border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  ol.steps { padding-left: 20px; margin: 8px 0; }
+  ol.steps li { margin-bottom: 6px; }
+  .plan { border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .plan strong { font-size: 18px; }
+  footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--sub); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">MCP サーバー</span>
+    <h1>法人の「本当のところ」を、<br>AIの中で公式データで照合する。</h1>
+    <p class="lead">法人ファクト照合MCPは、会社名や法人番号を渡すと、国の公表データを1回でまとめて返すMCPサーバーです。AIが会社情報を推測で答えるのではなく、公表データそのもので裏取りできます。</p>
+    <p class="status">現在の状態: 公開中です。照合機能は段階的に有効化しています。gBizINFO（補助金・調達などの公表情報）の照合は利用できます。法人番号とインボイス登録の照合は、国税庁のアプリケーションIDの発行後（申請済み・審査中、発行まで1〜1か月半が目安）に有効化します。それまでの間、該当する部分は「未設定」と返します。</p>
+  </header>
+
+  <section>
+    <h2>照合できること</h2>
+    <div class="cards">
+      <div class="card">
+        <p class="src">国税庁 法人番号公表データ</p>
+        <h3>実在と正式な登録情報</h3>
+        <p>正式商号、所在地、登記状態（閉鎖の有無など）。同名の会社の区別や、法人番号の確認に。</p>
+      </div>
+      <div class="card">
+        <p class="src">国税庁 インボイス公表データ</p>
+        <h3>インボイス登録の有無</h3>
+        <p>登録番号（T＋13桁）の登録有無、登録日、取消・失効の有無。日付を指定すれば、その時点で有効だったかも分かります。</p>
+      </div>
+      <div class="card">
+        <p class="src">METI gBizINFO</p>
+        <h3>公的な活動実績</h3>
+        <p>補助金、政府調達、表彰などの実績の有無と件数。与信の下調べや、営業先の優先順位づけに。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ツール（3つ）</h2>
+    <table>
+      <tr><th>search_company_by_name</th><td>会社名の一部から法人を検索し、正式商号・法人番号・所在地・登記状態を返します。</td></tr>
+      <tr><th>lookup_company</th><td>法人番号13桁で、正式商号・所在地＋公的実績＋インボイス登録を1回でまとめて返します。</td></tr>
+      <tr><th>check_invoice_registration</th><td>T＋13桁の登録番号のインボイス登録有無を返します。日付指定で過去時点の有効性も確認できます。</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>AIへの組み込み方</h2>
+    <p>MCP（Model Context Protocol）に対応したAIクライアントから、リモートサーバーとして接続します。</p>
+    <ol class="steps">
+      <li>お使いのAIクライアントの「リモートMCPサーバーを追加」を開く</li>
+      <li>下記のURLを登録する</li>
+      <li>あとは普通に頼むだけです（例: 「この請求書の登録番号を確認して」「この会社の実在と補助金の実績を調べて」）</li>
+    </ol>
+    <pre><code>https://houjin-fact-mcp.vercel.app/mcp</code></pre>
+    <p>設定ファイルで登録するクライアントの場合は、次の形です。</p>
+    <pre><code>{
+  "mcpServers": {
+    "houjin-fact": {
+      "url": "https://houjin-fact-mcp.vercel.app/mcp"
+    }
+  }
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>無料枠</h2>
+    <div class="plan">
+      <p style="margin:0">キーなしで1日10回まで、<a href="https://payroll-mcp.vercel.app/keys">GitHubログインで無料キーを発行</a>すると<strong>月100回まで無料</strong>で使えます。それを超える利用向けの有料枠は、内容が決まり次第このページで案内します。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>問い合わせ</h2>
+    <p>導入の相談、大量照合の相談、その他のお問い合わせはメールで受け付けています。<br>
+    <a href="mailto:info@larcofoodies.com?subject=%E6%B3%95%E4%BA%BA%E3%83%95%E3%82%A1%E3%82%AF%E3%83%88%E7%85%A7%E5%90%88MCP%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">info@larcofoodies.com</a></p>
+  </section>
+
+  <section>
+    <h2>関連ツール</h2>
+    <p>取引先の確認から給与計算、補助金の締切まで、Studio Novaの3つのMCPサーバーがつながります。<br>
+    <a href="https://payroll-mcp.vercel.app/">payroll-mcp（給与・社会保険の確定計算）</a> ／ <a href="https://subsidy-mcp.vercel.app/">subsidy-mcp（補助金の締切）</a></p>
+  </section>
+
+  <footer>
+    運営: Studio Nova<br>
+    本サービスは国税庁および経済産業省の公表データを利用しています。各データの正確性は公表元の情報に基づきます。
+  </footer>
+</div>
+</body>
+</html>

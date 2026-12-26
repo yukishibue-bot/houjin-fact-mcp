@@ -1,0 +1,22 @@
+# houjin-fact-mcp
+> 日本の法人の実在と公的な実績を公式データと照合するMCPサーバー。
+## 使うとき
+- 取引先の会社が実在するか、所在地や法人番号を確かめるとき
+- 補助金の採択・調達・表彰など公的な実績を見たいとき
+## 使わないとき
+- 信用調査や与信の最終判断（専門の調査会社の範囲）
+## ツール
+- search_company_by_name: 会社名から法人を検索する
+- lookup_company: 法人番号から会社を照会し、公的な実績を返す
+- check_invoice_registration: インボイス登録の状況を確かめる（準備中。国税庁アプリID発行後に有効）
+## 出典
+- 国税庁 法人番号公表サイト、インボイス公表サイト（準備中）、経済産業省 gBizINFO
+## 接続
+- https://houjin-fact-mcp.vercel.app/mcp （streamable-http）
+## 無料キー
+- キーなしで1日10回まで。GitHubログインで無料キーを取ると月100回まで: https://payroll-mcp.vercel.app/keys
+## 関連ツール
+- payroll-mcp（給与・社会保険の確定計算）: https://payroll-mcp.vercel.app/
+- subsidy-mcp（補助金の締切）: https://subsidy-mcp.vercel.app/
+## 提供
+- Studio Nova
