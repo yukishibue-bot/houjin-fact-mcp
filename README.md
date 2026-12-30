@@ -64,3 +64,7 @@ npm test   # ローカルテスト（実APIには接続しません）
 ```
 
 認証情報は環境変数でのみ渡します（`HOJIN_BANGOU_APP_ID` / `INVOICE_KOHYO_APP_ID` / `GBIZINFO_TOKEN`）。コードやこの文書に認証情報を書くことはありません。
+
+## ライセンス
+
+MIT License（[LICENSE](LICENSE) 参照）
